@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  Dosevi: the page an email confirmation link lands on.
+  Published at https://amityhai.github.io/dosevi-legal/confirmed.html (repo amityhai/dosevi-legal);
+  this copy is the source. The app sends users here through VITE_AUTH_CONFIRM_URL.
+
+  Supabase has already confirmed (or refused) the email by the time this page loads and
+  passes the result in the address: ?code=… on success, ?error_code=… when the link has
+  expired or was used before. The page shows that, and on a phone hands the same result
+  to the app through its com.dosevi.app://auth deep link so the app can sign the user in.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FBF7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1714" media="(prefers-color-scheme: dark)">
+<title>Dosevi</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light dark;
+    --bg:#FBF7F3; --card:#FFFFFF; --line:#EFE7DE; --ink:#2C2521; --body:#6E6259; --faint:#A1948A;
+    --brand:#E4885C; --brand-hi:#EFA97D; --brand-ink:#FFFFFF; --wash:#FBF1E9;
+    --ok:#3E8A62; --ok-soft:#E4F1EA; --due:#B0792A; --due-soft:#F8EBD3;
+    --shadow:0 1px 2px rgba(44,37,33,.04),0 18px 44px -24px rgba(120,72,40,.28);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#1B1714; --card:#26201C; --line:#3A312B; --ink:#F1EAE3; --body:#B9ACA1; --faint:#85796F;
+      --brand:#EC9A6F; --brand-hi:#F3B48E; --brand-ink:#2A1B12; --wash:#322720;
+      --ok:#7CC79D; --ok-soft:#22382C; --due:#E2B369; --due-soft:#3B2F1A;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 44px -24px rgba(0,0,0,.7);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--body);
+    font-family:'Albert Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(60rem 28rem at 50% -8rem,var(--wash),transparent 70%);
+    background-repeat:no-repeat;
+  }
+  main{
+    min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:max(32px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom));
+  }
+  .brand{display:flex; align-items:center; gap:10px; margin-bottom:24px; color:var(--ink); font-size:22px; font-weight:700; letter-spacing:-.3px}
+  .brand svg{width:40px; height:40px; border-radius:12px; display:block}
+  .card{
+    width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:24px;
+    padding:40px 32px 32px; text-align:center; box-shadow:var(--shadow);
+  }
+  .state{display:none}
+  body[data-state="ok"] .state.ok, body[data-state="expired"] .state.expired,
+  body[data-state="failed"] .state.failed, body[data-state="idle"] .state.idle{display:block}
+
+  .mark{width:88px; height:88px; margin:0 auto 24px; border-radius:50%; display:grid; place-items:center; position:relative}
+  .mark svg{width:40px; height:40px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+  .mark.ok{background:var(--ok-soft); color:var(--ok)}
+  .mark.due{background:var(--due-soft); color:var(--due)}
+  .mark.ok::after{content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--ok); opacity:0; animation:ring 1.1s .25s ease-out 1}
+  .mark.ok path{stroke-dasharray:30; stroke-dashoffset:30; animation:draw .45s .2s ease-out forwards}
+  .mark.ok{animation:pop .4s ease-out both}
+  @keyframes pop{from{transform:scale(.8); opacity:0}to{transform:none; opacity:1}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes ring{from{transform:scale(1); opacity:.5}to{transform:scale(1.45); opacity:0}}
+
+  h1{margin:0 0 8px; color:var(--ink); font-size:26px; line-height:1.25; font-weight:700; letter-spacing:-.5px}
+  p{margin:0}
+  .lede{max-width:22rem; margin:0 auto}
+
+  .steps{list-style:none; margin:24px 0 0; padding:0; text-align:left; border:1px solid var(--line); border-radius:16px; overflow:hidden}
+  .steps li{display:flex; gap:12px; align-items:flex-start; padding:14px 16px; color:var(--ink); font-size:15px; line-height:1.45}
+  .steps li+li{border-top:1px solid var(--line)}
+  .steps b{flex:none; width:24px; height:24px; border-radius:50%; background:var(--wash); color:var(--brand); font-size:13px; font-weight:700; display:grid; place-items:center; font-variant-numeric:tabular-nums}
+  .steps span{color:var(--body); display:block; font-size:14px}
+
+  .btn{
+    display:block; width:100%; margin-top:24px; padding:0 24px; height:54px; line-height:54px; border-radius:16px;
+    background:linear-gradient(135deg,var(--brand-hi),var(--brand)); color:var(--brand-ink); font:inherit; font-weight:700; font-size:16px;
+    line-height:54px; text-decoration:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .btn:active{transform:scale(.98); filter:brightness(.96)}
+  .btn:focus-visible{outline:3px solid var(--brand); outline-offset:3px}
+  .opening{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:24px; color:var(--ink); font-weight:600; font-size:15px}
+  .opening i{width:16px; height:16px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--brand); animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hint{margin-top:14px; font-size:14px; color:var(--faint)}
+
+  .on-phone,.on-desktop{display:none}
+  body[data-device="phone"] .on-phone, body[data-device="desktop"] .on-desktop{display:block}
+  body[data-opening="done"] .opening{display:none}
+  body:not([data-opening="done"]) .after-open{display:none}
+
+  footer{margin-top:24px; font-size:13px; color:var(--faint); text-align:center}
+  footer a{color:inherit}
+  @media (max-width:420px){ .card{padding:32px 20px 24px; border-radius:20px} h1{font-size:24px} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} .mark.ok path{stroke-dashoffset:0} }
+</style>
+</head>
+<body data-state="idle" data-device="desktop">
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 192 192" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3C293"/><stop offset="1" stop-color="#E7A06C"/></linearGradient></defs>
+      <rect width="192" height="192" fill="url(#g)"/>
+      <circle cx="88" cy="88" r="42" fill="none" stroke="#FFFDFA" stroke-width="16"/>
+      <circle cx="127" cy="127" r="23" fill="#EAAA78"/>
+      <circle cx="127" cy="127" r="13.5" fill="#FFFDFA"/>
+    </svg>
+    Dosevi
+  </div>
+
+  <div class="card" role="status" aria-live="polite">
+
+    <!-- Confirmed -->
+    <section class="state ok">
+      <div class="mark ok"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 20.5l7 7L30.5 13"/></svg></div>
+      <h1>Email confirmed</h1>
+
+      <div class="on-phone">
+        <p class="lede">Your Dosevi account is ready. Taking you back to the app.</p>
+        <div class="opening"><i></i>Opening Dosevi…</div>
+        <a class="btn after-open" data-open href="#">Open Dosevi</a>
+        <p class="hint after-open">Nothing happened? Open the Dosevi app yourself. You are already confirmed, so it will let you in.</p>
+      </div>
+
+      <div class="on-desktop">
+        <p class="lede">Your Dosevi account is ready. Dosevi runs on your phone, so finish there.</p>
+        <ol class="steps">
+          <li><b>1</b><div>Pick up the phone you signed up on</div></li>
+          <li><b>2</b><div>Open Dosevi<span>It signs you in by itself. If it asks, use your email and password.</span></div></li>
+        </ol>
+        <p class="hint">You can close this tab.</p>
+      </div>
+    </section>
+
+    <!-- Link expired or already used -->
+    <section class="state expired">
+      <div class="mark due"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 12.5V20l5 3.5"/></svg></div>
+      <h1>This link no longer works</h1>
+      <p class="lede">Confirmation links last 1 hour and can be used once. If you already confirmed, just open Dosevi and sign in.</p>
+      <ol class="steps">
+        <li><b>1</b><div>Open Dosevi on your phone</div></li>
+        <li><b>2</b><div>Tap “Send the link again”<span>A fresh link arrives in a few seconds.</span></div></li>
+      </ol>
+      <a class="btn on-phone" data-open href="#">Open Dosevi</a>
+    </section>
+
+    <!-- Any other refusal -->
+    <section class="state failed">
+      <div class="mark due"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 13v8.5M20 26.6v.4"/></svg></div>
+      <h1>We could not confirm this</h1>
+      <p class="lede">The link did not go through. Open Dosevi and ask for a new one with “Send the link again”.</p>
+      <a class="btn on-phone" data-open href="#">Open Dosevi</a>
+    </section>
+
+    <!-- Opened without a confirmation link -->
+    <section class="state idle">
+      <div class="mark due"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="11" width="24" height="18" rx="4"/><path d="M9.5 14l10.5 8 10.5-8"/></svg></div>
+      <h1>Nothing to confirm here</h1>
+      <p class="lede">This page opens from the “Confirm my email” button in the email Dosevi sends when you sign up.</p>
+    </section>
+
+  </div>
+
+  <footer>Dosevi · Gentle medicine reminders for the whole family<br>
+    <a href="mailto:support.dosevi@gmail.com">support.dosevi@gmail.com</a></footer>
+</main>
+
+<script>
+(function(){
+  var APP="com.dosevi.app://auth";
+  var search=location.search, hash=location.hash;
+  var q=new URLSearchParams(search), f=new URLSearchParams(hash.replace(/^#/,""));
+  var get=function(k){return q.get(k)||f.get(k)};
+  var failed=get("error")||get("error_code");
+  var state=failed?(get("error_code")==="otp_expired"?"expired":"failed"):(get("code")||get("access_token"))?"ok":"idle";
+  var phone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var deep=APP+search+hash;
+
+  document.body.dataset.state=state;
+  document.body.dataset.device=phone?"phone":"desktop";
+  document.title={ok:"Email confirmed · Dosevi",expired:"Link expired · Dosevi",failed:"Not confirmed · Dosevi",idle:"Dosevi"}[state];
+  // The one-time code has been read; keep it out of the address bar and the history.
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+
+  var open=function(){location.href=deep};
+  [].forEach.call(document.querySelectorAll("[data-open]"),function(a){
+    a.href=deep; a.addEventListener("click",function(e){e.preventDefault();open()});
+  });
+  var settle=function(){document.body.dataset.opening="done"};
+  if(state==="ok"&&phone){
+    // Browsers may refuse to open an app without a tap, so the button appears either way.
+    setTimeout(open,900);
+    setTimeout(settle,2600);
+  }else settle();
+})();
+</script>
+</body>
+</html>
