@@ -29,7 +29,7 @@
 <body>
 <div class="wrap">
   <h1>Dosevi — Privacy Policy</h1>
-  <p class="sub">Last updated: <strong>20 July 2026</strong></p>
+  <p class="sub">Last updated: <strong>26 December 2026</strong></p>
 
   <p>Dosevi (“the app”, “we”, “us”) is a personal medication- and health-tracking app operated by
   <strong>Amit Hawladar</strong>. It lets a caregiver record and manage medicines,
@@ -39,7 +39,8 @@
   <h2>1. Who the data is about</h2>
   <p>You create profiles for the people you care for and enter their health information yourself.
   Where a profile describes a child or another person, you confirm you are their parent, legal
-  guardian, or an authorised caregiver entitled to record this information on their behalf.</p>
+  guardian, or an authorised caregiver entitled to record this information on their behalf. If you share a profile (section 4), you also
+  confirm you are entitled to let the people you invite see and change that information.</p>
 
   <h2>2. Information we collect</h2>
   <table>
@@ -50,6 +51,8 @@
     <tr><td>Files</td><td>Prescription and document images/PDFs and medicine photos you upload.</td><td>To keep prescriptions and scans alongside the relevant records.</td></tr>
     <tr><td>Care-team contacts</td><td>Doctor names, specialties, hospitals and phone numbers you add.</td><td>To store and tap-to-call the care team.</td></tr>
     <tr><td>Health Connect data (optional)</td><td>If you connect Android Health Connect, the app <strong>reads</strong> vitals/activity you authorise (e.g. heart rate, SpO₂, blood pressure, steps, sleep, weight) from other apps/wearables.</td><td>To import readings so you don’t re-enter them. Access is read-only and only for the data types you grant.</td></tr>
+    <tr><td>Sharing (optional)</td><td>The email address of each person you invite, who invited them, whether they accepted, declined or left, and when they last opened the shared profile.</td><td>To send the invitation, give the right person access, and show you who can open a profile.</td></tr>
+    <tr><td>Change history</td><td>What was added, edited or deleted in a profile, when, by which account, and the earlier values.</td><td>So the people who manage a profile can see who changed what, and undo mistakes.</td></tr>
   </table>
 
   <h2>3. What we do <em>not</em> do</h2>
@@ -59,55 +62,90 @@
     <li>We do <strong>not</strong> sell or rent your personal or health data to anyone.</li>
     <li>We do <strong>not</strong> collect your device location.</li>
     <li>Data obtained through Android Health Connect is used only in-app for the features you
-      enabled; it is never used for advertising and never sold or shared with third parties.</li>
+      enabled; it is never used for advertising and never sold. Readings you import into a profile can be seen by
+      the people <em>you</em> choose to share that profile with, and by nobody else.</li>
   </ul>
 
-  <h2>4. How your data is stored and protected</h2>
+  <h2>4. Sharing a profile with people you choose</h2>
+  <p>Profiles are private to your account unless you share them. Sharing is always started by you:</p>
+  <ul>
+    <li>You enter a person’s email address and we email them an invitation. The email contains your
+      email address and the profile’s name, but no health information. It expires after 7 days.</li>
+    <li>They get access only after signing in with that same, confirmed email address and tapping
+      <em>Accept</em>.</li>
+    <li>They can then <strong>see, add, edit and remove everything in that profile</strong>, including
+      medicines, vitals, prescriptions, files and its change history, and they can see the email
+      addresses of the others who have access. They cannot see your other profiles, delete the
+      profile, or invite anyone else.</li>
+    <li>You can remove someone at any time, and they can leave at any time. This ends their access
+      in the app, but it cannot take back anything they already saw, saved or exported.</li>
+  </ul>
+  <p>If you invite someone who does not use Dosevi, we use their email address only for that
+  invitation. They can ask us to delete it at
+  <a href="mailto:support.dosevi@gmail.com">support.dosevi@gmail.com</a>.</p>
+
+  <h2>5. How your data is stored and protected</h2>
   <p>Your data is stored in our hosted database and file storage provided by
   <strong>Supabase</strong> (our data-processing sub-processor), in the
   <strong>Mumbai, India (ap-south-1)</strong> region. Access is protected by
-  per-account <strong>Row-Level Security</strong>, so each account can only read and write its own
-  rows. Data is encrypted in transit (HTTPS/TLS). Automatic Android cloud backup and
+  <strong>Row-Level Security</strong>, so an account can only read and write the records of its own
+  profiles and of profiles that have been shared with it. Uploaded photos and files are opened through
+  long, hard-to-guess web links; anyone who is given the exact link to a file can open it, so
+  please do not pass those links on. Data is encrypted in transit (HTTPS/TLS). Automatic Android cloud backup and
   device-to-device transfer of the app’s data are disabled so your health data does not leave the
   app through those channels.</p>
 
-  <h2>5. Sub-processors and third parties</h2>
+  <h2>6. Sub-processors and third parties</h2>
   <ul>
     <li><strong>Supabase</strong> — database, authentication and file storage hosting.</li>
     <li><strong>Google</strong> — only if you choose “Sign in with Google”, to authenticate you.</li>
+    <li><strong>Google (Gmail)</strong> — only if you invite someone, to deliver the invitation email.</li>
     <li><strong>Android Health Connect</strong> — only if you connect it, to read the health data you authorise.</li>
   </ul>
   <p>We share data with these providers only to operate the app, and only to the extent needed to
   provide their service to us.</p>
 
-  <h2>6. How long we keep it, and deletion</h2>
+  <h2>7. How long we keep it, and deletion</h2>
   <p>We keep your data until you delete it. You can permanently delete your account and all
   associated data at any time:</p>
   <ul>
     <li><strong>In the app:</strong> Profile → Account → <em>Delete account</em>. This erases every
-      profile’s records, uploaded files, and your account itself. It cannot be undone.</li>
+      profile you own with its records, uploaded files and change history, and your account itself,
+      and it ends access for everyone you shared those profiles with. It cannot be undone.</li>
     <li><strong>Without the app:</strong> follow the instructions at
       <a href="./delete-account.html">our account-deletion page</a>, or email
       <a href="mailto:support.dosevi@gmail.com">support.dosevi@gmail.com</a> from your registered address.</li>
   </ul>
-  <p>Deletion removes your data from our live systems promptly. Residual copies in encrypted
+  <p>Some things are kept for a limited time so that accidents can be undone:</p>
+  <ul>
+    <li><strong>Deleted profiles</strong> can be restored by their owner for <strong>30 days</strong>;
+      after that their records are erased. Photos and files uploaded to a deleted profile
+      stay in storage until you delete your account, or ask us by email to remove them sooner.</li>
+    <li><strong>Change history</strong>, including the earlier values of anything edited or deleted, is
+      kept for up to <strong>1 year</strong>.</li>
+    <li><strong>Invitations</strong> are kept with the profile they belong to and are erased when it is deleted.</li>
+  </ul>
+  <p>If you helped manage someone else’s profile, what you added there belongs to that profile and stays
+  with its owner after you leave or delete your account. Your email address is then no longer shown next
+  to those changes.</p>
+  <p>Deleting your account removes your data from our live systems promptly. Residual copies in encrypted
   routine backups are purged on the backup rotation cycle (no later than <strong>30</strong> days).</p>
 
-  <h2>7. Your rights</h2>
+  <h2>8. Your rights</h2>
   <p>You can access and correct your data directly in the app, export it (Profile → Data &amp;
   backup), and delete it as described above. Depending on where you live, you may have additional
   rights under laws such as the GDPR or applicable local data-protection law; to exercise them,
   contact us at <a href="mailto:support.dosevi@gmail.com">support.dosevi@gmail.com</a>.</p>
 
-  <h2>8. Children</h2>
+  <h2>9. Children</h2>
   <p>Dosevi is intended to be used by adults (caregivers). A caregiver may record health
   information about a child in their care. The app is not directed to children as independent users.</p>
 
-  <h2>9. Changes to this policy</h2>
+  <h2>10. Changes to this policy</h2>
   <p>We may update this policy; we will revise the “Last updated” date above and, for material
   changes, surface a notice in the app.</p>
 
-  <h2>10. Contact</h2>
+  <h2>11. Contact</h2>
   <p>Questions or requests: <a href="mailto:support.dosevi@gmail.com">support.dosevi@gmail.com</a>
   (Amit Hawladar, India).</p>
 </div>
